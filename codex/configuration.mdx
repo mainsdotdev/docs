@@ -6,13 +6,19 @@ icon: "gear"
 
 Mains uses your installed **Codex CLI** and its app server. [Install Codex](/install#install-codex), sign in with `codex login`, and open **Settings → Codex**.
 
-Codex supports Code, Work, Chat, and Atlas. Mains reports an incompatible or outdated CLI in provider settings. The current integration accepts **0.153.0 or newer** and is developed against **0.160.0**; newer features can need a newer CLI than the minimum.
+Codex supports Code, Work, Chat, Atlas, and [Mates](/mates). Mains reports an incompatible or outdated CLI in provider settings. Mains 1.0 accepts **0.153.0 or newer** and uses the **0.172.0** app-server protocol for its integration. Some features need a newer CLI.
 
 ## Model and effort
 
 Models and supported effort levels come from the runtime and your account. Choose them in the composer. Mains keeps each conversation's choices and remembers explicit preferences for new chats.
 
-Effort choices vary by model. Fast mode uses Codex's fast service tier when available. Plan and Goal controls appear where the selected Mains mode supports them.
+Effort choices vary by model. Fast mode uses Codex's fast service tier when available. Plan controls appear in Code.
+
+## Track a goal
+
+In a Codex Code or Work chat, turn on **Goal** in the composer. Describe the outcome and send the message to set the goal for that conversation. The goal bar shows its status and usage when Codex reports them.
+
+Use the bar to edit, pause, resume, or clear the goal. Pausing the goal lets the current turn continue. Use the chat's **Stop** control to stop the turn itself.
 
 ## Sandbox mode
 
@@ -24,7 +30,7 @@ Effort choices vary by model. Fast mode uses Codex's fast service tier when avai
 
 Selecting **Full Access** opens a confirmation describing access to files, terminal commands, the internet, and connected apps.
 
-Approval policy remains a separate setting. Full Access does not mean every connected service will authorize every action.
+If your runtime provides named profiles, choose one in the same permission selector in the Code composer or **Settings → Codex**. The selected profile controls sandbox and network access. Managed requirements can limit the profiles and approval policies available to you.
 
 ## Approval policy
 
@@ -38,7 +44,7 @@ Read requests in [Approvals](/approvals). Organizational policy can restrict the
 
 ## Network and web search
 
-**Network Access** controls outbound access for workspace-write execution. **Web Search** controls the provider's web-search capability. They are different controls.
+With the built-in Workspace Write sandbox, **Network Access** controls outbound access. **Web Search** controls the provider's web-search capability.
 
 **Skip Git Check** lets a run use a non-Git directory when applicable. Work already uses a managed execution directory and its own mode policy.
 

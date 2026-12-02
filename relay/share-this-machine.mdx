@@ -22,17 +22,15 @@ Keep Mains running and the machine awake. The app's remote-access keep-awake opt
 
 <Steps>
   <Step title="Enable a reachable address">
-    Turn on LAN access or Tailscale HTTPS. Loopback-only access cannot be reached by a phone.
+    Enable **Tailscale HTTPS** and make sure the iPhone can reach your tailnet. The TestFlight build uses a secure endpoint.
   </Step>
   <Step title="Show the pairing code">
     Under **Devices**, choose **Show pairing code**. The QR is single-use and expires after five minutes.
   </Step>
-  <Step title="Scan from the phone">
-    Open the companion's pairing screen and scan the QR. The phone receives its own device token.
+  <Step title="Pair the iPhone">
+    Open the [iPhone app](/mobile#pair-your-phone) and scan the QR code or paste the pairing link. Confirm the computer to give the phone its own device token.
   </Step>
 </Steps>
-
-Production mobile builds require a secure endpoint such as Tailscale HTTPS. Development or preview builds can permit plain LAN traffic.
 
 ## Browser login
 

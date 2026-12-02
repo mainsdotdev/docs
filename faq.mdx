@@ -6,7 +6,7 @@ icon: "circle-question"
 
 <AccordionGroup>
   <Accordion title="Which platforms are supported?">
-    Mains Desktop is for macOS on Apple Silicon and Intel. [Mains Server](/server) runs on macOS or Linux and provides a browser interface. The [iPhone companion](/mobile) controls a backend; Android has not shipped.
+    Mains Desktop runs on Apple Silicon and Intel Macs. [Mains Server](/server) runs on macOS or Linux and provides a browser interface. [Mains for iPhone](/mobile) is available through TestFlight on iOS 26 or later.
   </Accordion>
   <Accordion title="Do I need a repository for every chat?">
     No. Claude and Codex support [Work and Chat](/modes) without a repository. Code uses projects and workspaces. Atlas Page conversations use Work.
@@ -44,11 +44,14 @@ icon: "circle-question"
   <Accordion title="Will Atlas keep a generated file if I delete its chat?">
     Only an explicit **Save to Atlas** makes a permanent file copy. Items shown under Generated or Uploads remain run-owned until saved. Native Pages already have their own library lifecycle.
   </Accordion>
+  <Accordion title="Which providers can run a Mate?">
+    [Mates](/mates) use Claude or Codex. Enable and sign in to the provider on the backend that owns the Mate, then choose its model and finish setting up its profile.
+  </Accordion>
   <Accordion title="GitHub issues or PRs do not appear">
     Check the GitHub connection, token permissions, and selected repositories. Sync for issue freshness. The PR inbox fetches live GitHub data separately. Creating a PR through Git actions also needs authenticated **gh**.
   </Accordion>
   <Accordion title="The phone cannot connect">
-    Check that the backend is running and awake and that the phone can reach its advertised address. Production mobile builds need a secure endpoint such as Tailscale HTTPS. A revoked token needs fresh pairing; a version mismatch needs an update.
+    Check that the backend is running and awake and that the phone can reach its advertised HTTPS address. A revoked token needs fresh pairing. Update Mains on both devices if their versions are incompatible. See [Pair your phone](/mobile#pair-your-phone).
   </Accordion>
   <Accordion title="Desktop and Server report that the database is already in use">
     They use the same data directory by default. Quit one backend before starting the other, or choose an isolated server directory with **--data-dir**. Do not remove the ownership lock while a backend is running.

@@ -1,10 +1,10 @@
 ---
 title: "Pulse"
-description: "Schedule recurring agent tasks in Code, Work, or Chat"
+description: "Run agent tasks in Code, Work, or Chat on a schedule or from an incoming webhook"
 icon: "clock"
 ---
 
-Pulse runs a prompt on a schedule. Use it for repository checks, document digests, report drafts, or read-only briefings.
+Pulse runs a saved prompt on a schedule or from a webhook. Use it for repository checks, document digests, report drafts, or read-only briefings. To schedule a task that uses a specific Mate's instructions and memory, use [Mate routines](/mates/routines).
 
 A pulse keeps the [mode](/modes) it was created with. Changing your active space later does not change that scheduled task's mode.
 
@@ -23,7 +23,7 @@ A pulse keeps the [mode](/modes) it was created with. Changing your active space
     Choose the provider, model, and supported effort or thinking controls.
   </Step>
   <Step title="Set the schedule">
-    Choose hourly, daily, weekdays, or weekly and the relevant time or day.
+    Select **Scheduled**, then choose hourly, daily, weekdays, or weekly and the relevant time or day.
   </Step>
   <Step title="Create and enable">
     Save the pulse and check its next run time. Scheduled results appear as ordinary runs.
@@ -48,7 +48,7 @@ Schedules are computed in the **backend machine's local timezone**. The stored t
 
 The backend must be running and reachable by its providers. With Desktop, keep Mains running and the Mac awake. For an always-available host, configure [Mains Server as a service](/server#run-as-a-service).
 
-If you connect remotely, the schedule runs on that backend, not on the client device.
+If you connect remotely, the schedule runs on the connected backend. At startup, each active schedule with a missed run fires once and then resumes its regular schedule.
 
 ## Run settings and approvals
 
@@ -56,8 +56,26 @@ Pulse applies execution settings suited to scheduled work: Claude Auto, Codex Wo
 
 A scheduled task can still encounter a provider error, limit, question, or external-tool request. Write prompts that state the desired output and how to handle missing information.
 
+## Run from a webhook
+
+Use the desktop or web interface to select **Webhook** when creating a pulse or [Mate routine](/mates/routines), then choose **Add webhook**. For an existing automation, open its edit form and choose **Add webhook** in the **Webhook** section. Use **Scheduled runs** to control the schedule independently. Webhook setup requires the owning backend to have secure credential storage and access to the relay.
+
+Copy the **URL** and **Secret** into your sender. Send an HTTPS `POST` with `Content-Type: application/json` and `Authorization: Bearer <secret>`. Supply an `event` name and a unique `eventId` for the event. Reuse the same ID if you retry delivery of that event. The body can include an optional `data` object and can be up to 16 KiB.
+
+```json
+{
+  "eventId": "ticket-123",
+  "event": "ticket.created",
+  "data": { "ticketId": "123" }
+}
+```
+
+An HTTP `202` means the relay queued the event. The owning backend must fetch it within 15 minutes. Keep the automation active and check **Recent deliveries** to see whether the run started. Use **Open chat** when the delivery has a conversation. **Send test event** can start a real run using the saved prompt and permissions.
+
+The webhook event provides context to the saved prompt. Share the secret only with the sender you want to authorize. Use **Remove** in the webhook settings to revoke the URL. See [Privacy and data](/privacy#webhook-delivery) for how the relay handles events.
+
 ## Manage pulses
 
 Edit the prompt or schedule, pause a pulse, or delete it when it is no longer needed. Inspect the resulting [runs](/runs) to review output and failures.
 
-For keeping issue connections fresh without asking an agent to do work, use [Auto Sync](/automations). Pulse is not a webhook-triggered workflow.
+For keeping issue connections fresh, use [Connection Auto Sync](/automations).

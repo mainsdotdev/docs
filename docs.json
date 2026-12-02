@@ -34,6 +34,14 @@
             ]
           },
           {
+            "group": "Mates",
+            "pages": [
+              "mates",
+              "mates/assignments",
+              "mates/routines"
+            ]
+          },
+          {
             "group": "Atlas",
             "pages": [
               "atlas",
@@ -170,8 +178,7 @@
               "plugins",
               "skills",
               "mcp-servers",
-              "mcp-apps",
-              "dependency-guards"
+              "mcp-apps"
             ]
           }
         ]
@@ -216,7 +223,7 @@
       "github": "https://github.com/mainsdotdev/mains"
     }
   },
-  "description": "Code, Work, and Chat with AI agents in Mains, with Atlas and connected task context",
+  "description": "Work with AI agents in Code, Work, and Chat, set up Mates, and keep your work in Atlas",
   "background": {
     "color": {
       "dark": "#0C0C0C"

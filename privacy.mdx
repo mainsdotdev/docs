@@ -4,9 +4,7 @@ description: "Understand local storage, provider sharing, credentials, remote ac
 icon: "shield"
 ---
 
-Mains stores your work on the backend you choose: your Mac by default, or your own standalone server. Mains is not in the path of your runs. It uploads your work only if you sign in to the optional [Bridge](/bridge/overview) sync service.
-
-Agent requests and context go from that backend to the selected provider and connected tools. Local-first storage does not mean that an AI provider never receives your material.
+Mains stores your work on the backend you choose. By default that is your Mac, and you can also run your own standalone server. The backend makes requests to your selected providers and connected services. Optional [Bridge sync](/bridge/overview) sends encrypted copies of selected work to the Bridge hub.
 
 ## What is stored
 
@@ -16,7 +14,8 @@ Agent requests and context go from that backend to the selected provider and con
 | Repositories and worktrees | Backend filesystem |
 | Sent attachments | Backend attachment storage |
 | Collection sources | Stored copies in the backend data directory |
-| Atlas Pages and saved files | Atlas storage and Page revisions |
+| Atlas Pages, bookmarks, tags, and saved files | Atlas storage on the backend |
+| Mate profiles, memory, assignments, and routines | Backend storage |
 | CLI authentication | Provider tooling on the host |
 | Phone pairing and cached history | iOS Keychain and the phone's local database |
 | Bridge copies (optional) | Encrypted on the Bridge hub after you sign in. See [Bridge](#bridge) below |
@@ -29,7 +28,9 @@ Backing up only the database does not preserve those file bytes. Stop the backen
 
 A run can send your prompt, conversation history, attached skills and instructions, file context, and tool results to Claude, Codex, Copilot, Cursor, or OpenCode.
 
-Connected MCP tools and plugins can send relevant material to their own services. A Lens or browser capture is shared when you send it as context.
+Connected MCP tools and plugins can send relevant material to their own services. A Lens capture, browser annotation, or document edit request is shared when you send it as context. A Mate's request can include its instructions, relevant memory, and the context it uses for an assignment.
+
+Your backend fetches previews for Atlas bookmarks. When you enable [automatic tagging](/atlas#save-a-bookmark), the selected model can receive the URL, title, description, a short excerpt, and existing tag names. Enabling [Home Cards](/mobile#prepare-home-cards-with-codex) can send short previews from your selected connected services to Codex.
 
 Provider retention and training policies are governed by those services. Mains records transcripts and tool activity locally for you to inspect.
 
@@ -43,13 +44,17 @@ Provider CLI authentication remains on the execution host. Bridge never syncs pr
 
 ## Bridge
 
-Bridge is optional and off until you sign in. After you sign in, each device encrypts synced chats, Atlas Pages and files, and related project records before sending them to a hub that Mains operates. See [Work across devices](/bridge/work-across-devices) for what syncs.
+Bridge is optional and off until you sign in. After you sign in, each device encrypts synced chats, Atlas items, and related project records before sending them to a hub that Mains operates. See [Work across devices](/bridge/work-across-devices) for what syncs.
 
 The hub stores ciphertext. It cannot read content, file names, or file types. It does see your account email, device names and platforms, when each device was last online, storage use, and the size and timing of encrypted records.
 
 Your devices hold the account key. The recovery code is never sent to the hub. If you lose every approved device and the recovery code, nobody can unlock your Bridge data, including Mains.
 
 Revoking a device cannot delete data it already downloaded. Turn off **Project sync** for a Code project to keep its new chats and changes off the hub. See [Bridge privacy and security](/bridge/security) for the full data flow.
+
+## Webhook delivery
+
+If you enable a [Pulse or Mate webhook](/pulse#run-from-a-webhook), the sender posts the event to the webhook relay over HTTPS. The relay receives the submitted payload, encrypts it for the owning backend, and queues it for up to 15 minutes. The backend can include the event in the context it sends to the selected AI provider when it runs the saved prompt.
 
 ## Remote access
 

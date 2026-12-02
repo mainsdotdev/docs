@@ -18,6 +18,8 @@ Choose **Undo** when you want to reverse that turn's patch. Mains checks whether
 
 If later work makes the patch incompatible, Undo can be unavailable or fail. Inspect the current diff before trying another way to revert it.
 
+Older turns without verified file ownership still offer their recorded patch for review. Undo requires verified ownership of the changes.
+
 ## Shared edits
 
 Several chats can use the same workspace. When another agent touches a file involved in the turn, Mains marks the turn as **shared** and disables Undo.
@@ -27,5 +29,7 @@ This prevents one agent's reversal from removing another agent's overlapping edi
 ## Availability
 
 Change cards appear in Code and Work when there are file changes. Chat is read-only and does not show this control.
+
+On [Mains for iPhone](/mobile#follow-or-start-a-conversation), open a changed file from the turn's card to read its stored diff. Use the desktop or web interface to Undo a turn.
 
 Undo is a local file operation. It does not delete the conversation or reverse a published commit, PR, or external-service action.

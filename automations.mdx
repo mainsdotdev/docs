@@ -6,7 +6,7 @@ icon: "arrows-rotate"
 
 Connection Auto Sync refreshes imported issues, tasks, and signals. It runs a sync job, not an agent conversation.
 
-For scheduled agent prompts, use [Pulse](/pulse).
+For agent prompts triggered by a schedule or webhook, use [Pulse](/pulse).
 
 ## Enable Auto Sync
 
@@ -33,5 +33,3 @@ If items are missing, check authentication and resource selection before retryin
 Disable Auto Sync to stop recurring refreshes. This keeps the service connection and its selected resources.
 
 Revoke the connection when you want to deactivate its credentials in Mains and remove imported data. To invalidate the token at the service, revoke it in that service's settings too.
-
-The current Auto Sync interface does not configure arbitrary webhooks or event-triggered agent tasks.

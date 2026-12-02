@@ -1,28 +1,36 @@
 ---
 title: "Atlas"
-description: "Write Pages and keep documents, images, and uploads in a shared library"
+description: "Write Pages, save bookmarks and conversation files, and organize your library with projects and tags"
 icon: "book-open"
 ---
 
-Atlas is your library for **Pages**, documents, images, and files from your conversations. Open it from the navigation rail.
+Atlas is your library for **Pages**, documents, images, and bookmarks. Open it from the navigation rail.
 
-Atlas works with **Claude and Codex**. Your saved library stays the same when you switch between those providers.
+You can browse the library and save bookmarks with any supported agent selected. To create and edit Pages, switch to **Claude** or **Codex**. For image generation, choose **Codex** or **Cursor** in the image creator.
 
 ## Find your work
 
-Use **All**, **Pages**, **Docs**, and **Images** to choose a category. Search, filter by project, and switch between list and grid views.
+Use **All**, **Pages**, **Docs**, **Images**, or **Bookmarks** to choose a category. Search, filter by project or tag, and switch between list and grid views.
 
 | View | What you find |
 | --- | --- |
-| All | Pages, generated files, saved files, and uploads |
+| All | Pages, bookmarks, generated files, saved files, and uploads |
 | Generated / Your creations | Documents and images produced by conversations |
 | Uploads | Files you attached to conversations |
 | Saved to Atlas | Files you explicitly kept as library copies |
-| Favorites | Saved items you starred |
+| Favorites | Pages, bookmarks, and saved files you starred |
 
 Recent Pages appear in the sidebar. Generated files appear when the run identifies them as outputs; Atlas does not import every file from a workspace.
 
 Browser annotation captures stay with their conversation but are omitted from automatic library listings. You can explicitly save a capture to Atlas when you want to keep it.
+
+## Save a bookmark
+
+Open **Atlas → Bookmarks → Add bookmark**. Paste a web URL, optionally choose a project, and select **Save bookmark**. On the Mac, `⌘⇧B` opens the same form from anywhere in Mains.
+
+Atlas fetches a preview when the site makes one available. Open the item's menu and choose **Edit bookmark** to change the title or description, add tags, or write a note. Saving the same URL again reuses the existing bookmark and restores it if it was in Trash.
+
+To let a model organize new bookmarks, turn on **Automatic tagging** in **Settings → Atlas**, choose a provider and model, and save. Automatic tagging is off by default. When enabled, Atlas sends a short page excerpt to the selected provider. Use **Refresh details and tags** from a bookmark's menu to refresh an existing entry.
 
 ## Start a Page
 
@@ -44,20 +52,22 @@ Saving copies the file into the library. That copy survives deletion of the sour
 
 ## Make images
 
-Choose **New image**, describe the result, and optionally attach a reference image. Templates help you start a poster, illustration, product photo, icon, or infographic.
+Open **Images** and choose **New image**. Select a provider, describe the result, and optionally attach a reference image.
 
-This uses Codex's **Image Gen** skill. Mains checks whether the skill is available and enabled before sending. See [Image generation](/codex/image-generation).
+If you choose Codex, Mains checks for its enabled **Image Gen** skill. If you choose Cursor, Mains uses image generation through the authenticated Cursor runtime. See [Codex image generation](/codex/image-generation) or [Cursor configuration](/cursor/configuration).
 
 ## Organize and recover
 
 Give Pages a project, icon, and cover, including covers from a bundled gallery. See [Atlas Pages](/pages#icons-covers-and-tabs). Star saved items you use often.
 
-Pages and saved files can move to **Trash**, where you can restore them or confirm permanent deletion. Generated files still owned by a run follow that run's lifecycle instead.
+Choose **Add tags** or **Edit tags** from the menu on a Page, saved file, or bookmark. Under **Filter Atlas**, choose a tag to see matching items or open **Manage tags** to rename or remove a tag everywhere it is used. Removing a tag keeps its items in the library.
+
+Pages, bookmarks, and saved files can move to **Trash**, where you can restore them or confirm permanent deletion. Run-owned files follow their conversation's lifecycle.
 
 Export Pages as Markdown or JSON when you want to use them outside Mains.
 
 ## Use Atlas on more than one device
 
-[Bridge](/bridge/overview) syncs Pages, files, images, favorites, and Trash between your devices. Edit a Page on any of them. If two devices change the same Page at once, Mains keeps both versions and asks you to choose. See [Work across devices](/bridge/work-across-devices#edit-atlas-on-any-device).
+[Bridge](/bridge/overview) syncs Pages, files, images, bookmarks, tags, favorites, and Trash between your computers. Edit a Page on any of them. If two devices change the same Page at once, Mains keeps both versions and asks you to choose. See [Work across devices](/bridge/work-across-devices#edit-atlas-on-any-device).
 
-Files above 50 MiB stay on the device that made them. Without Bridge, Atlas stays on the backend that owns it.
+Files above 50 MiB stay on the device that made them. You can also browse the connected backend's library on a [paired iPhone](/mobile#browse-atlas-and-open-files).

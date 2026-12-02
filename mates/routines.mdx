@@ -1,0 +1,38 @@
+---
+title: "Schedule a Mate routine"
+sidebarTitle: "Routines"
+description: "Schedule recurring work with a Mate, choose where it runs, start it on demand, and open the latest assignment to review the result or follow up."
+icon: "clock"
+---
+
+Create a routine to have a [Mate](/mates) run the same task on a schedule. Each execution creates a tracked [assignment](/mates/assignments). The Mate uses its model, effort, permissions, and memory for the work.
+
+## Create a routine
+
+<Steps>
+  <Step title="Open the Mate's routines">
+    Click the Mate's name or avatar at the top of its chat. Choose **Routines → New routine**.
+  </Step>
+  <Step title="Describe the work">
+    Enter a routine name, the task instructions, and what the Mate should report. Include the sources or locations it will need each time it runs.
+  </Step>
+  <Step title="Choose a time and location">
+    Select **Scheduled** and set the frequency and time. Check the time zone displayed beside the schedule. Under **Run in**, keep **Work** or choose a Code workspace for repository work. Choose **Create routine**.
+  </Step>
+</Steps>
+
+You can also ask the Mate to create or change a routine in chat. Specify the time, time zone, and task. A new routine created in chat uses that conversation's Work folder policy or Code workspace. An existing routine keeps its execution location when you edit its schedule.
+
+From the desktop or web interface, choose **Webhook** during creation or add a webhook to a saved routine to trigger it from an external event. See [Run from a webhook](/pulse#run-from-a-webhook).
+
+## Check the schedule and results
+
+Routines follow their saved time zone. Keep the owning backend awake and running for on-time execution. At startup, the scheduler catches up once for an active routine with a missed run. A new execution requires any previous assignment from that routine to have completed, failed, or been canceled.
+
+Expand a routine and choose **Run now** to start it on demand. When a chat is available, choose **Open last chat** to see the result or follow up. You can also see the task under **Assignments**.
+
+## Pause or remove a routine
+
+Turn off the routine's toggle to pause automatic triggers. Resume it when you want new executions. **Delete routine** removes future triggers and preserves existing chats and assignments, including work already queued or running.
+
+The **Pulse** page lists Mate routines alongside other automations. Open the routine's Mate to edit it. For a recurring prompt with a provider and target you choose independently, use [Pulse](/pulse).

@@ -53,7 +53,7 @@ A public TLS proxy must support WebSocket upgrades. Advertise its address explic
 
 ## Pair and revoke devices
 
-The server can print a five-minute, single-use QR for a phone when a reachable endpoint is configured.
+The server can print a QR code and pairing link when a reachable endpoint is configured. Pairing codes are single-use and expire after five minutes. [Mains for iPhone](/mobile#pair-your-phone) requires a secure endpoint such as Tailscale HTTPS.
 
 ```bash
 mains pair
@@ -115,7 +115,7 @@ Server cannot decrypt Desktop's macOS Keychain-backed integration tokens. Reauth
 
 ## Browser capabilities
 
-The web interface supports runs, files, document previews, Git controls, and Code terminal streaming on the backend.
+The web interface supports runs, [Mates](/mates), [Atlas](/atlas), file and document previews, Git controls, and Code terminal streaming on the backend. The backend runs [Pulse and Mate routines](/pulse) while it is available.
 
 Desktop-only features include the embedded browser, Lens, native MCP app extensions, Dock/menu bar integration, and desktop auto-update. Server runs agent work without those native surfaces.
 

@@ -1,28 +1,32 @@
 ---
 title: "Pull request review"
-description: "Review a GitHub PR, publish comments, resolve threads, and merge"
+description: "Open a GitHub pull request from Tasks or chat, inspect changes, and publish reviews from Mains"
 icon: "code-pull-request"
 ---
 
-Open **Tasks → Pull requests** and select a GitHub PR. Mains fetches its current details from GitHub rather than importing it as a synced issue.
+Open a GitHub pull request in Mains to see its live status, diff, and review threads.
 
 ## Before you begin
 
 Connect [GitHub](/github) with access to the repository. Your account and token need permission for the actions you want to take.
 
-The PR inbox uses the stored connection token. It does not need the GitHub CLI used for creating a PR from your workspace.
+The PR viewer uses the stored connection token. For creating a PR from your workspace, authenticate `gh` separately. See [Git actions](/git-actions#create-a-pull-request).
+
+## Open a pull request
+
+- In **Tasks → Pull requests**, select an entry. The default inbox scope follows the repositories selected on the GitHub connection. Change the search filters to find another PR you can access.
+- Click a supported GitHub pull request link in chat to open a preview beside that conversation.
+- When an agent creates a PR with `gh pr create` and Mains detects the new PR, its preview opens in the conversation that created it. If you are in another chat, you can find the preview when you return.
 
 ## Inspect the PR
 
-Read the description, author, reviewers, comments, checks, and merge status. Browse the file-by-file diff and inspect existing review threads.
-
-The default inbox scope follows the repositories selected on the GitHub connection. You can change the search filters to find another PR you can access.
+Use **Summary** to read the description, author, reviewers, checks, comments, and merge status. Open **Changes** to browse the file-by-file diff and inspect review threads.
 
 ## Comment and resolve
 
 You can add a general comment, start a thread on a diff line, reply to a thread, and resolve it.
 
-These actions publish to **GitHub**. Review the text before submitting. They are separate from [workspace diff comments](/diff-viewer), which are attached to a local agent message.
+These actions publish to **GitHub**. Review the text before submitting. To give the agent feedback on uncommitted work, use [workspace diff comments](/diff-viewer).
 
 ## Merge or mark ready
 
